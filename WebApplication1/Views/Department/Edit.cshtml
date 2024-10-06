@@ -1,0 +1,38 @@
+﻿@model Department
+@{
+    ViewData["Title"] = "Department Edit";
+}
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <h2 class="text-center mb-4">Edit Department</h2>
+                <form asp-action="edit" asp-controller="department" method="post" class="needs-validation" novalidate>
+                    
+                    <input asp-for="deptId" type="hidden" />
+
+                    <div class="form-group mb-3">
+                        <label asp-for="deptName" class="form-label">Department Name:</label>
+                        <input asp-for="deptName" class="form-control" placeholder="Enter the new department name (@Model.deptName)" />
+                        <span asp-validation-for="deptName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Capacity" class="form-label">Department Capacity:</label>
+                        <input asp-for="Capacity" class="form-control" placeholder="Enter the new department capacity (@Model.Capacity)" />
+                        <span asp-validation-for="Capacity" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary" onclick="return confirm('Are you sure you want to update?');">
+                            Update Department
+                        </button>
+                    </div>
+                   
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>

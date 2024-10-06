@@ -1,0 +1,17 @@
+﻿@model Course
+@{
+    ViewData["Title"] = "Course Details";
+}
+    <div class="container mt-5">
+        <h2 class="mb-4">Course Details</h2>
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Course Name: @Model.name</h5>
+                <p class="card-text"><strong>Course Description:</strong> @Model.description</p>
+                <p class="card-text"><strong>Hours: </strong> @Model.Hours</p>
+                <p class="card-text"><strong>capacity: </strong> @Model.capacity</p>
+                <p class="card-text"><strong>Departments: </strong> @Model.departmentCourse.Count</p>
+
+            </div>
+        </div>
+    </div>

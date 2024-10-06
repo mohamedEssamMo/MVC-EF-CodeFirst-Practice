@@ -1,0 +1,36 @@
+﻿@model Course
+@{
+    ViewData["Title"] = "Course Edit";
+}
+
+    <div class="container mt-5">
+        <h2>Edit Course</h2>
+        <form asp-action="edit" asp-controller="course" method="post">
+            <input asp-for="Id" type="hidden" /> <!-- Correct hidden input for Id -->
+
+            <div class="form-group">
+                <label asp-for="name">Course Name:</label>
+                <input asp-for="name" class="form-control" placeholder="Enter the new Course name (@ViewData["Name"])" />
+                <span asp-validation-for="name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="description">Course description:</label>
+                <input asp-for="description" class="form-control" placeholder="Enter the new Course Description (@ViewData["description"])" />
+                <span asp-validation-for="description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Hours">Course Hours</label>
+                <input asp-for="Hours" class="form-control" placeholder="Enter the new Course Hours  (@ViewData["Hours"])" />
+                <span asp-validation-for="Hours" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="capacity">Course Capacity</label>
+                <input asp-for="capacity" class="form-control" placeholder="Enter the new Course Capacity (@ViewData["Capacity"])" />
+                <span asp-validation-for="capacity" class="text-danger"></span>
+            </div>
+            <button type="submit" onclick="return confirm('Are you sure?');" class="btn btn-primary">Update</button>
+        </form>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>

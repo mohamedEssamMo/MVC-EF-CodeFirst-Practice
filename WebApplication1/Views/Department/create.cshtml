@@ -1,0 +1,38 @@
+﻿@model Department
+@{
+    ViewData["Title"]="Create Department";
+}
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <h2 class="text-center mb-4">Create Department</h2>
+                <form asp-action="create" asp-controller="department" method="post" class="needs-validation" novalidate>
+                    <div class="form-group mb-3">
+                        <label asp-for="deptId" class="form-label">Department Id:</label>
+                        <input asp-for="deptId" class="form-control" placeholder="Enter department ID" />
+                        <span asp-validation-for="deptId" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="deptName" class="form-label">Department Name:</label>
+                        <input asp-for="deptName" class="form-control" placeholder="Enter department name" />
+                        <span asp-validation-for="deptName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Capacity" class="form-label">Department Capacity:</label>
+                        <input asp-for="Capacity" class="form-control" placeholder="Enter department capacity" />
+                        <span asp-validation-for="Capacity" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success">Add Department</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
